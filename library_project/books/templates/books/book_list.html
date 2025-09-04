@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Libros{% endblock %}
+
+{% block content %}
+<h1>Lista de Libros</h1>
+<a href="{% url 'book_create' %}" class="btn btn-primary">
+    + Crear Libro
+</a>
+<ul>
+    {% for book in books %}
+    <li>
+        <a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a> - Autor: {{ book.author.name }}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
